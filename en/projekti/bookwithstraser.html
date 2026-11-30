@@ -43,12 +43,11 @@
 </header>
 <main id="main">
 <article class="case">
-  <p class="back"><a href="/en/#projekti">Back</a></p>
+  <p class="back"><a href="/en/projekti/">← All projects</a></p>
   <h1 class="page__h">BookWithStraser</h1>
   <p class="page__sub">An online booking platform for stays and flights.</p>
   <p class="casemeta"><span class="o">Stack:</span> Angular, Node.js, MongoDB</p>
-  <p class="links"><a href="https://github.com/straserjaka" target="_blank" rel="noopener">GitHub</a></p>
-  
+  <figure class="shot"><img src="/img/bookwithstraser.webp" width="1360" height="712" alt="Screenshot of the BookWithStraser home page: a photo of the Julian Alps with a headline, buttons to search stays and book flights, and a row of destinations." decoding="async"></figure>
   <section aria-labelledby="c1"><h2 id="c1">Problem</h2><p>Booking a trip means searching across several sites. The app covers search, reviewing your own bookings, and user sign-up and sign-in.</p></section>
   <section aria-labelledby="c2"><h2 id="c2">Solution</h2><p>The Angular client has pages for searching stays, details, flights, attractions, my bookings and a profile. Protected pages are closed to signed-out users by a route guard. Maps use Leaflet. The backend is an Express REST API with a MongoDB database.</p></section>
   <section aria-labelledby="c3"><h2 id="c3">Architecture</h2>
@@ -62,7 +61,7 @@
       <li><strong>Route guard.</strong> My bookings and the profile are only reachable for signed-in users.</li>
       <li><strong>Data model.</strong> A booking is either a stay or a flight. A flight supports one-way, round-trip and multi-city trips with several legs.</li>
     </ul>
-    <p class="note">The code is in a private repository. There is no public demo.</p>
+    <p class="note">The code is in a private repository.</p>
   </section>
 </article>
 </main>

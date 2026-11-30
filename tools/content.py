@@ -6,6 +6,8 @@ EMAIL = "jaka@jastra.si"
 GITHUB = "https://github.com/straserjaka"
 LINKEDIN = None  # ni najden
 HAS_CV = True
+# Javni repozitoriji projektov: URL, ali None, če je repozitorij zaseben (GitHub ni povezan).
+REPOS = {"santa": None, "road": None, "book": None}
 HAS_PHOTO = True  # img/jaka.webp, izvlečena iz CV.pdf
 
 T = {
@@ -24,7 +26,7 @@ T = {
     "l_github": "GitHub", "l_mail": "E-mail", "l_cv": "Prenesi CV",
     "h_projects": "Projekti", "h_exp": "Izkušnje", "h_skills": "Znanja", "h_contact": "Kontakt",
     "demo": "Demo", "label_tech": "Tehnologije", "label_links": "Povezave",
-    "toggle_lang": "Jezik", "lang_name": "EN", "lang_label": "Switch to English",
+    "toggle_lang": "Jezik", "back_home": "← Nazaj", "lang_name": "EN", "lang_label": "Switch to English",
     "wip": "Trenutno gradim TripPlaner, aplikacijo za načrtovanje pohodov v hribe.",
     "all_projects": "Vsi projekti", "all_title": "Projekti | Jaka Štraser",
     "all_desc": "Vsi projekti Jake Štraserja: spletne in mobilne aplikacije ter strojna oprema.",
@@ -57,6 +59,7 @@ T = {
         "name": "BookWithStraser", "type": "Spletna aplikacija",
         "desc": "Rezervacija letov in nastanitev z zemljevidom. Frontend v Angularju, backend v Node.js in Express z bazo MongoDB.",
         "tech": ["Angular", "Node.js", "MongoDB"],
+        "alt": "Posnetek domače strani BookWithStraser: fotografija Julijskih Alp z naslovom, gumboma za iskanje nastanitev in rezervacijo letov ter izborom krajev.",
       },
       "meta": {
         "name": "metaCleaner", "type": "Orodje",
@@ -70,7 +73,7 @@ T = {
       },
     },
     "cs": {
-      "back": "Nazaj",
+      "back": "← Vsi projekti",
       "h_problem": "Problem", "h_solution": "Rešitev", "h_arch": "Arhitektura",
       "h_dec": "Ključne odločitve", "h_links": "Povezave",
       "no_code": "Koda je v zasebnem repozitoriju.",
@@ -144,7 +147,7 @@ T = {
     "l_github": "GitHub", "l_mail": "Email", "l_cv": "Download CV",
     "h_projects": "Projects", "h_exp": "Experience", "h_skills": "Skills", "h_contact": "Contact",
     "demo": "Demo", "label_tech": "Stack", "label_links": "Links",
-    "toggle_lang": "Language", "lang_name": "SL", "lang_label": "Preklopi v slovenščino",
+    "toggle_lang": "Language", "back_home": "← Back", "lang_name": "SL", "lang_label": "Preklopi v slovenščino",
     "wip": "Currently building TripPlaner, an app for planning mountain hikes.",
     "all_projects": "All projects", "all_title": "Projects | Jaka Štraser",
     "all_desc": "All projects by Jaka Štraser: web and mobile apps and hardware.",
@@ -177,6 +180,7 @@ T = {
         "name": "BookWithStraser", "type": "Web app",
         "desc": "Flight and accommodation booking with a map. Angular frontend, Node.js and Express backend with MongoDB.",
         "tech": ["Angular", "Node.js", "MongoDB"],
+        "alt": "Screenshot of the BookWithStraser home page: a photo of the Julian Alps with a headline, buttons to search stays and book flights, and a row of destinations.",
       },
       "meta": {
         "name": "metaCleaner", "type": "Tool",
@@ -190,7 +194,7 @@ T = {
       },
     },
     "cs": {
-      "back": "Back",
+      "back": "← All projects",
       "h_problem": "Problem", "h_solution": "Solution", "h_arch": "Architecture",
       "h_dec": "Key decisions", "h_links": "Links",
       "no_code": "The code is in a private repository.",

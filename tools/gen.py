@@ -105,14 +105,16 @@ def foot(t):
 
 CASES = (("santa", "secret-santa"), ("road", "road-alert"), ("book", "bookwithstraser"))
 def cs_url(t, slug): return f'{t["prefix"]}/projekti/{slug}.html'
-def santa_img(t):
-    return f'<img src="/img/secret-santa.webp" width="1440" height="900" alt="{e(t["p"]["santa"]["alt"])}" decoding="async">'
+SHOTS = {"santa": ("secret-santa.webp", 1440, 900), "book": ("bookwithstraser.webp", 1360, 712)}
+def shot_img(t, key):
+    f, w, h = SHOTS[key]
+    return f'<img src="/img/{f}" width="{w}" height="{h}" alt="{e(t["p"][key]["alt"])}" decoding="async">'
 
 # ---------- blok projekta ----------
-def proj(t, key, href=None, lvl=3, shot=False):
+def proj(t, key, href=None, lvl=3):
     p = t["p"][key]
     name = f'<a href="{href}">{e(p["name"])}</a>' if href else e(p["name"])
-    img = f'\n  <figure class="shot">{santa_img(t)}</figure>' if shot else ""
+    img = f'\n  <figure class="shot">{shot_img(t, key)}</figure>' if key in SHOTS else ""
     return f'''<article class="proj">
   <div class="proj__head"><h{lvl} class="proj__n">{name}</h{lvl}><span class="proj__t">{e(p["type"])}</span></div>
   <p>{e(p["desc"])}</p>
@@ -136,7 +138,7 @@ def index(t):
 
 <section id="projekti" class="sec" aria-labelledby="h-proj">
   <h2 id="h-proj">{e(t['h_projects'])}</h2>
-''' + proj(t, "santa", cs_url(t, "secret-santa"), 3, True) + proj(t, "road", cs_url(t, "road-alert")) + proj(t, "book", cs_url(t, "bookwithstraser")) + f'''  <p class="wip">{e(t['wip'])}</p>
+''' + proj(t, "santa", cs_url(t, "secret-santa"), 3) + proj(t, "road", cs_url(t, "road-alert")) + proj(t, "book", cs_url(t, "bookwithstraser")) + f'''  <p class="wip">{e(t['wip'])}</p>
   <p><a href="{pre}/projekti/">{e(t['all_projects'])}</a></p>
 </section>
 
@@ -164,9 +166,9 @@ def all_projects(t):
     pre = t["prefix"]
     out = head(t, t["all_title"], t["all_desc"], "/projekti/", "/en/projekti/") + "<body>\n" + top(t, "/projekti/", "/en/projekti/")
     out += f'''<main id="main">
-  <p class="back"><a href="{pre}/#projekti">{e(t['cs']['back'])}</a></p>
+  <p class="back"><a href="{pre}/#projekti">{e(t['back_home'])}</a></p>
   <h1 class="page__h">{e(t['h_projects'])}</h1>
-''' + proj(t, "santa", cs_url(t, "secret-santa"), 2, True) + proj(t, "road", cs_url(t, "road-alert"), 2) + proj(t, "book", cs_url(t, "bookwithstraser"), 2) \
+''' + proj(t, "santa", cs_url(t, "secret-santa"), 2) + proj(t, "road", cs_url(t, "road-alert"), 2) + proj(t, "book", cs_url(t, "bookwithstraser"), 2) \
       + proj(t, "meta", None, 2) + proj(t, "fork", None, 2) + f'''  <p class="wip">{e(t['wip'])}</p>
 </main>
 '''
@@ -177,18 +179,19 @@ def case(t, key, slug):
     c = t["cs"][key]; pre = t["prefix"]; p = t["p"][key]
     sl_path = f"/projekti/{slug}.html"; en_path = f"/en/projekti/{slug}.html"
     out = head(t, f"{c['title']} | Jaka Štraser", c["meta"], sl_path, en_path, "article") + "<body>\n" + top(t, sl_path, en_path)
+    repo = REPOS.get(key)
     links = (f'<a href="https://secret.jastra.si" target="_blank" rel="noopener">{e(t["demo"])}</a>' if key == "santa" else "") \
-        + f'<a href="{GITHUB}" target="_blank" rel="noopener">{e(t["l_github"])}</a>'
-    shot = f'<figure class="shot">{santa_img(t)}</figure>' if key == "santa" else ""
-    note = e(t["cs"]["no_code"]) + ((" " + e(t["cs"]["no_demo"])) if key != "santa" else "")
+        + (f'<a href="{repo}" target="_blank" rel="noopener">{e(t["l_github"])}</a>' if repo else "")
+    links_html = f'<p class="links">{links}</p>\n  ' if links else ""
+    shot = f'<figure class="shot">{shot_img(t, key)}</figure>' if key in SHOTS else ""
+    note = "" if repo else e(t["cs"]["no_code"])
     out += f'''<main id="main">
 <article class="case">
-  <p class="back"><a href="{pre}/#projekti">{e(t['cs']['back'])}</a></p>
+  <p class="back"><a href="{pre}/projekti/">{e(t['cs']['back'])}</a></p>
   <h1 class="page__h">{e(c['title'])}</h1>
   <p class="page__sub">{e(c['sub'])}</p>
   <p class="casemeta"><span class="o">{e(t['label_tech'])}:</span> {e(", ".join(p['tech']))}</p>
-  <p class="links">{links}</p>
-  {shot}
+  {links_html}{shot}
   <section aria-labelledby="c1"><h2 id="c1">{e(t['cs']['h_problem'])}</h2><p>{e(c['problem'])}</p></section>
   <section aria-labelledby="c2"><h2 id="c2">{e(t['cs']['h_solution'])}</h2><p>{e(c['solution'])}</p></section>
   <section aria-labelledby="c3"><h2 id="c3">{e(t['cs']['h_arch'])}</h2>
@@ -198,7 +201,7 @@ def case(t, key, slug):
   <section aria-labelledby="c4"><h2 id="c4">{e(t['cs']['h_dec'])}</h2>
     <ul class="dec">
 ''' + "".join(f"      <li><strong>{e(a)}</strong> {e(b)}</li>\n" for a, b in c["decisions"]) + f'''    </ul>
-    <p class="note">{note}</p>
+    {('<p class="note">' + note + '</p>') if note else ''}
   </section>
 </article>
 </main>
