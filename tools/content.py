@@ -2,6 +2,7 @@
 """Vsebina v obeh jezikih. Samo resnični podatki; manjkajočih ni."""
 
 SITE = "https://jastra.si"
+SKILL_TAGS = ["JavaScript", "Angular", "React", "Node.js", "Express", "MongoDB", "PostgreSQL", "MySQL", "Flutter", "C++", "Python", "Java", "PHP", "Git"]
 EMAIL = "jaka@jastra.si"
 GITHUB = "https://github.com/straserjaka"
 LINKEDIN = None  # ni najden
@@ -40,10 +41,10 @@ T = {
     "foot": "© 2026 Jaka Štraser in jastra.si",
     "lang_name": "EN", "lang_label": "Switch to English",
     "exp": [
-      ("Zdaj", "FERI Maribor", "Študij informatike in tehnologij komuniciranja."),
+      ("2026 – danes", "FERI Maribor", "Informatika in tehnologije komuniciranja."),
       ("2026", "ACM Web Programming Competition", "Tekmovanje v spletnem programiranju."),
-      ("Prej", "Talum d.d.", "Delovna praksa."),
-      ("Prej", "Elektro in računalniška šola Ptuj", "Smer računalništvo."),
+      ("Enomesečna praksa", "Talum d.d.", "IT praksa."),
+      ("2022 – 2026", "Elektro in računalniška šola Ptuj", "SSI – Tehnik računalništva."),
     ],
     "p": {
       "santa": {
@@ -175,10 +176,10 @@ T = {
     "foot": "© 2026 Jaka Štraser and jastra.si",
     "lang_name": "SL", "lang_label": "Preklopi v slovenščino",
     "exp": [
-      ("Now", "FERI Maribor", "Studying informatics and communication technologies."),
+      ("2026 – present", "FERI Maribor", "Informatics and Communication Technologies."),
       ("2026", "ACM Web Programming Competition", "A web programming contest."),
-      ("Earlier", "Talum d.d.", "Work placement."),
-      ("Earlier", "Electrical and Computer Science School Ptuj", "Computer science programme."),
+      ("1-month internship", "Talum d.d.", "IT internship."),
+      ("2022 – 2026", "Electrical and Computer Science School Ptuj", "Secondary vocational education (SSI) – Computer Technician."),
     ],
     "p": {
       "santa": {

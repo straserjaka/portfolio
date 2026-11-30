@@ -167,12 +167,13 @@ def ext(href, label, cls="lnk"):
 def proj_row(t, key, img_html, href=None, label_hw=False, lvl=3):
     p = t["p"][key]
     hw = f' <span class="pill">{e(t["label_hw"])}</span>' if label_hw else ""
-    name = e(p["name"])
+    words = p["name"].split(" ")
+    name = e(" ".join(words[:-1]) + (" " if len(words) > 1 else "")) + f'<span class="nw">{e(words[-1])}@@ARR@@</span>'
     if href:
-        h3 = f'<h{lvl} class="row__t"><a class="row__a" href="{href}">{name}{ARROW_UR}</a>{hw}</h{lvl}>'
+        h3 = f'<h{lvl} class="row__t"><a class="row__a" href="{href}">{name.replace("@@ARR@@", ARROW_UR)}</a>{hw}</h{lvl}>'
         cls = "row row--proj"
     else:
-        h3 = f'<h{lvl} class="row__t">{name}{hw}</h{lvl}>'
+        h3 = f'<h{lvl} class="row__t">{name.replace("@@ARR@@", "")}{hw}</h{lvl}>'
         cls = "row row--proj row--static"
     return f'''<li class="{cls}"><div class="row__img">{img_html}</div><div class="row__b">{h3}<p>{e(p["desc"])}</p>{tags(p["tech"])}</div></li>
 '''
@@ -225,7 +226,8 @@ def index(t):
 <main id="main">
 <section id="o-meni" class="sec" aria-labelledby="h-about">
   <h2 id="h-about">{e(t['h_about'])}</h2>
-''' + "".join(f'  <p>{e(x)}</p>\n' for x in t["about"]) + f'''</section>
+''' + "".join(f'  <p>{e(x)}</p>\n' for x in t["about"]) + f'''  <ul class="tags tags--about">{"".join(f"<li>{e(x)}</li>" for x in SKILL_TAGS)}</ul>
+</section>
 
 <section id="izkusnje" class="sec" aria-labelledby="h-exp">
   <h2 id="h-exp">{e(t['h_exp'])}</h2>
