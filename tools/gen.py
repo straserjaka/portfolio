@@ -1,85 +1,100 @@
 # -*- coding: utf-8 -*-
-import os, sys, html
+import os, sys, html, math
 sys.path.insert(0, os.path.dirname(__file__))
 from content import *
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 e = html.escape
-FONT = "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
+V = "3"  # verzija sredstev (cache busting)
 
 def write(path, s):
     p = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8", newline="\n").write(s)
 
-# ---------- ilustracije (inline SVG, brez zunanjih datotek) ----------
-G, D, L = "#2e7d55", "#14281d", "#e3efe7"
+# barve teme (enake kot v style.css)
+BG, SURF, LINE = "#0b0f0d", "#121815", "#1e2622"
+T1, T2, T3, ACC, MUTE = "#e6ebe8", "#8b9690", "#7b8680", "#7fd1a7", "#5c6661"
 
+# ---------- ikone ----------
+ICON_GH = '<svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>'
+ICON_MAIL = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg>'
+ICON_IN = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-4a2.2 2.2 0 0 1 4.4 0v4M12 10.5V17"/></svg>'
+ARROW_UR = '<svg class="arr" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>'
+ARROW_R = '<svg class="arr arr--r" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
+ARROW_L = '<svg class="arr arr--l" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4L3 8l4 4"/></svg>'
+
+# ---------- ilustracije 16:10 (inline SVG v barvah teme) ----------
 def ill_road():
-    return f'''<svg viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="{{alt}}"><rect width="400" height="300" fill="{L}"/>
-<path d="M-10 90C90 70 170 150 410 110" stroke="#fff" stroke-width="14" fill="none"/>
-<path d="M60 310C90 220 170 190 210 130S300 30 330 -10" stroke="#fff" stroke-width="14" fill="none"/>
-<path d="M-10 240C110 250 220 215 410 255" stroke="#fff" stroke-width="10" fill="none"/>
-<g fill="{G}" stroke="#f5faf6" stroke-width="3"><circle cx="118" cy="108" r="11"/><circle cx="214" cy="128" r="11"/><circle cx="300" cy="62" r="11"/><circle cx="170" cy="236" r="11"/></g>
-<rect x="232" y="196" width="130" height="54" rx="10" fill="#f5faf6" stroke="{D}" stroke-width="2"/>
-<rect x="248" y="212" width="70" height="7" rx="3.5" fill="{D}"/><rect x="248" y="228" width="98" height="6" rx="3" fill="{G}" opacity=".6"/></svg>'''
+    return f'''<rect width="400" height="250" fill="{SURF}"/>
+<g fill="none" stroke="{MUTE}" stroke-opacity=".45" stroke-linecap="round"><path d="M-10 80C90 60 170 130 410 95" stroke-width="12"/><path d="M60 260C90 190 170 165 210 112S300 30 330 -10" stroke-width="12"/><path d="M-10 205C110 215 220 185 410 220" stroke-width="8"/></g>
+<g fill="{ACC}" stroke="{SURF}" stroke-width="3"><circle cx="118" cy="92" r="10"/><circle cx="214" cy="110" r="10"/><circle cx="300" cy="55" r="10"/><circle cx="170" cy="197" r="10"/></g>
+<rect x="236" y="150" width="130" height="58" rx="10" fill="{BG}" stroke="{MUTE}" stroke-opacity=".6" stroke-width="2"/>
+<rect x="252" y="168" width="64" height="7" rx="3.5" fill="{T1}"/><rect x="252" y="184" width="96" height="6" rx="3" fill="{ACC}" opacity=".7"/>'''
 
 def ill_book():
     dots = []
-    import math
     for i in range(24):
-        for j in range(16):
-            x, y = 22 + i * 15.5, 22 + j * 15.5
-            # groba oblika kopnega
-            if ((x - 200) / 175) ** 2 + ((y - 150) / 110) ** 2 < 1 and not ((x - 120) ** 2 + (y - 200) ** 2 < 900):
+        for j in range(15):
+            x, y = 22 + i * 15.5, 20 + j * 15.5
+            if ((x - 200) / 175) ** 2 + ((y - 125) / 100) ** 2 < 1 and not ((x - 120) ** 2 + (y - 170) ** 2 < 900):
                 dots.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="2.3"/>')
-    return f'''<svg viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="{{alt}}"><rect width="400" height="300" fill="{L}"/>
-<g fill="{D}" opacity=".28">{"".join(dots)}</g>
-<path d="M130 190Q215 70 300 110" stroke="{G}" stroke-width="3" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/>
-<circle cx="130" cy="190" r="9" fill="{D}" stroke="#f5faf6" stroke-width="3"/><circle cx="300" cy="110" r="11" fill="{G}" stroke="#f5faf6" stroke-width="3"/></svg>'''
+    return f'''<rect width="400" height="250" fill="{SURF}"/>
+<g fill="{MUTE}" opacity=".6">{"".join(dots)}</g>
+<path d="M130 165Q215 45 300 90" stroke="{ACC}" stroke-width="3" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/>
+<circle cx="130" cy="165" r="9" fill="{T1}" stroke="{SURF}" stroke-width="3"/><circle cx="300" cy="90" r="11" fill="{ACC}" stroke="{SURF}" stroke-width="3"/>'''
 
 def ill_meta():
     rows = ""
     for i, (w, gone) in enumerate([(120, 0), (90, 1), (140, 1), (100, 1), (80, 0)]):
-        y = 150 + i * 22
-        rows += f'<rect x="96" y="{y}" width="{w}" height="8" rx="4" fill="{D}" opacity="{.18 if gone else .5}"/>'
-        if gone: rows += f'<path d="M92 {y+4}H{100+w}" stroke="{G}" stroke-width="3" stroke-linecap="round"/>'
-    return f'''<svg viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="{{alt}}"><rect width="400" height="300" fill="{L}"/>
-<rect x="72" y="36" width="256" height="228" rx="14" fill="#f5faf6" stroke="{D}" stroke-width="2"/>
-<rect x="92" y="54" width="216" height="80" rx="8" fill="{G}" opacity=".25"/><path d="M92 124l50-40 40 30 36-24 90 34v0" fill="{G}" opacity=".6"/><circle cx="268" cy="80" r="9" fill="#f5faf6"/>
-{rows}</svg>'''
+        y = 118 + i * 20
+        rows += f'<rect x="108" y="{y}" width="{w}" height="8" rx="4" fill="{T2}" opacity="{.3 if gone else .8}"/>'
+        if gone: rows += f'<path d="M104 {y+4}H{112+w}" stroke="{ACC}" stroke-width="3" stroke-linecap="round"/>'
+    return f'''<rect width="400" height="250" fill="{SURF}"/>
+<rect x="84" y="22" width="232" height="206" rx="14" fill="{BG}" stroke="{MUTE}" stroke-opacity=".6" stroke-width="2"/>
+<rect x="104" y="40" width="192" height="64" rx="8" fill="{ACC}" opacity=".18"/><path d="M104 96l44-34 36 26 32-20 80 28v0" fill="{ACC}" opacity=".55"/><circle cx="262" cy="60" r="8" fill="{T1}" opacity=".9"/>
+{rows}'''
 
 def ill_fork():
-    return f'''<svg viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="{{alt}}"><rect width="400" height="300" fill="{L}"/>
-<path d="M30 230H190Q250 230 250 170V110Q250 70 290 70H380" stroke="{D}" stroke-width="12" fill="none" stroke-linecap="round"/>
-<g transform="translate(96 200)"><rect x="0" y="0" width="74" height="60" rx="10" fill="{G}"/><rect x="74" y="8" width="8" height="44" fill="{D}"/><rect x="82" y="12" width="28" height="6" fill="{D}"/><rect x="82" y="42" width="28" height="6" fill="{D}"/><circle cx="16" cy="30" r="6" fill="#f5faf6"/></g>
-<rect x="300" y="40" width="64" height="48" rx="6" fill="#f5faf6" stroke="{D}" stroke-width="2"/><path d="M300 56H364M300 72H364" stroke="{D}" stroke-width="2" opacity=".4"/></svg>'''
+    return f'''<rect width="400" height="250" fill="{SURF}"/>
+<path d="M30 195H190Q250 195 250 145V95Q250 55 290 55H380" stroke="{MUTE}" stroke-opacity=".6" stroke-width="12" fill="none" stroke-linecap="round"/>
+<g transform="translate(96 165)"><rect x="0" y="0" width="74" height="60" rx="10" fill="{ACC}"/><rect x="74" y="8" width="8" height="44" fill="{T1}"/><rect x="82" y="12" width="28" height="6" fill="{T1}"/><rect x="82" y="42" width="28" height="6" fill="{T1}"/><circle cx="16" cy="30" r="6" fill="{BG}"/></g>
+<rect x="300" y="26" width="64" height="48" rx="6" fill="{BG}" stroke="{T2}" stroke-width="2"/><path d="M300 42H364M300 58H364" stroke="{T2}" stroke-width="2" opacity=".5"/>'''
 
 ILL = {"road": ill_road, "book": ill_book, "meta": ill_meta, "fork": ill_fork}
-def ill(key, t):
-    return ILL[key]().replace("{alt}", e(t["p"][key]["alt"]))
+def ill(key, t=None, label=False):
+    attrs = f'role="img" aria-label="{e(t["p"][key]["alt"])}"' if label else 'aria-hidden="true" focusable="false"'
+    return f'<svg viewBox="0 0 400 250" {attrs}>{ILL[key]()}</svg>'
 
-# ---------- diagram arhitekture ----------
+# ---------- diagram arhitekture (vodoravna in navpična različica) ----------
 def arch_svg(nodes, alt):
-    # 4 vozlišča: levo (0,1) -> sredina (2,3) -> desno zgoraj (4,5) in desno spodaj (6,7)
     def box(x, y, w, h, a, b, accent=False):
-        fill = "#e3efe7" if accent else "#f5faf6"
-        return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{fill}" stroke="{D}" stroke-width="1.6"/>'
-                f'<text x="{x+w/2}" y="{y+h/2-3}" text-anchor="middle" font-size="16" font-weight="700" fill="{D}">{e(a)}</text>'
-                f'<text x="{x+w/2}" y="{y+h/2+16}" text-anchor="middle" font-size="12.5" fill="#44574b">{e(b)}</text>')
-    ar = lambda d: f'<path d="{d}" stroke="{G}" stroke-width="2.2" fill="none" marker-end="url(#a)"/>'
-    s = f'''<svg class="diagram" viewBox="0 0 760 270" width="760" height="270" role="img" aria-label="{e(alt)}">
-<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="{G}" stroke-width="2"/></marker></defs>
-{box(10,95,170,80,nodes[0],nodes[1])}
-{box(295,95,170,80,nodes[2],nodes[3],True)}
-{box(580,20,170,80,nodes[4],nodes[5])}
-{box(580,170,170,80,nodes[6],nodes[7])}
-{ar("M182 135H293")}{ar("M467 120C520 120 520 60 578 60")}{ar("M467 150C520 150 520 210 578 210")}
-</svg>'''
-    return s
+        cx = x + w / 2
+        lines = [s.strip() for s in b.split(",")]
+        stroke = ACC if accent else MUTE
+        out = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{SURF}" stroke="{stroke}" stroke-width="{1.6 if accent else 1.2}"/>'
+               f'<text x="{cx}" y="{y+30}" text-anchor="middle" font-size="16" font-weight="600" fill="{T1}">{e(a)}</text>')
+        for i, ln in enumerate(lines):
+            out += f'<text x="{cx}" y="{y+54+i*16}" text-anchor="middle" font-size="12.5" fill="{T2}">{e(ln)}</text>'
+        return out
+    def ar(d, mid):
+        return f'<path d="{d}" stroke="{ACC}" stroke-width="1.8" fill="none" marker-end="url(#{mid})"/>'
+    def marker(mid):
+        return f'<defs><marker id="{mid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="{ACC}" stroke-width="2"/></marker></defs>'
+    h = (f'<svg class="diagram diagram--h" viewBox="0 0 760 300" role="img" aria-label="{e(alt)}">{marker("a1")}'
+         f'{box(10,100,170,100,nodes[0],nodes[1])}{box(295,100,170,100,nodes[2],nodes[3],True)}'
+         f'{box(580,15,170,100,nodes[4],nodes[5])}{box(580,185,170,100,nodes[6],nodes[7])}'
+         f'{ar("M182 150H293","a1")}{ar("M467 135C520 135 520 65 578 65","a1")}{ar("M467 165C520 165 520 235 578 235","a1")}</svg>')
+    v = (f'<svg class="diagram diagram--v" viewBox="0 0 340 450" role="img" aria-label="{e(alt)}">{marker("a2")}'
+         f'{box(70,10,200,100,nodes[0],nodes[1])}{box(70,170,200,100,nodes[2],nodes[3],True)}'
+         f'{box(10,340,150,100,nodes[4],nodes[5])}{box(180,340,150,100,nodes[6],nodes[7])}'
+         f'{ar("M170 112V168","a2")}{ar("M150 272C150 310 85 300 85 338","a2")}{ar("M190 272C190 310 255 300 255 338","a2")}</svg>')
+    return h + v
 
 # ---------- skupno ----------
-def head(t, title, desc, path_sl, path_en, og_type="website"):
+INLINE = """<script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('intro','1');d.classList.add('loading')}}catch(e){}})(document.documentElement)</script>"""
+
+def head(t, title, desc, path_sl, path_en, og_type="website", extra=""):
     this = (path_sl if t["lang"] == "sl" else path_en)
     canon = SITE + this
     return f'''<!doctype html>
@@ -89,7 +104,8 @@ def head(t, title, desc, path_sl, path_en, og_type="website"):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="theme-color" content="#f5faf6">
+<meta name="theme-color" content="{BG}">
+<meta name="color-scheme" content="dark">
 <link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="sl" href="{SITE}{path_sl}">
 <link rel="alternate" hreflang="en" href="{SITE}{path_en}">
@@ -111,204 +127,210 @@ def head(t, title, desc, path_sl, path_en, og_type="website"):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{FONT}">
-<link rel="stylesheet" href="/style.css?v=1">
-<script>document.documentElement.classList.add('js')</script>
-</head>
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v={V}">
+{INLINE}
+{extra}</head>
 '''
 
-def header(t, path_sl, path_en):
+def loader():
+    letters = "".join(
+        f'<span class="ch" style="--i:{i}"><span>{"&nbsp;" if c == " " else e(c)}</span></span>' for i, c in enumerate("Jaka Štraser"))
+    return f'<div class="loader" aria-hidden="true"><div class="loader__in"><div class="loader__name">{letters}</div><div class="loader__pct"></div></div></div>\n'
+
+def lang_switch(t, path_sl, path_en):
+    sl_cur = t["lang"] == "sl"
+    cur = lambda n: f'<span class="lang__i is-cur" aria-current="true">{n}</span>'
+    oth = lambda n, h, hl: f'<a class="lang__i" href="{h}" hreflang="{hl}" lang="{hl}" title="{e(t["lang_label"])}">{n}</a>'
+    return (f'<div class="lang" role="group" aria-label="{e(t["toggle_lang"])}">'
+            + (cur("SL") + oth("EN", path_en, "en") if sl_cur else oth("SL", path_sl, "sl") + cur("EN")) + '</div>')
+
+def bar(t, path_sl, path_en, always=False):
     pre = t["prefix"]
-    other = path_en if t["lang"] == "sl" else path_sl
-    n = t["nav"]
-    return f'''<body>
-<a class="skip" href="#main">{e(t['skip'])}</a>
-<canvas id="dots" aria-hidden="true"></canvas>
-<header class="top">
-  <div class="top__in">
-    <a class="brand" href="{pre or '/'}{'/' if pre else ''}"><span class="brand__mark" aria-hidden="true">jš</span><span class="brand__name">Jaka Štraser</span></a>
-    <nav aria-label="{e(t['nav_label'])}">
-      <ul>
-        <li><a href="{pre}/#projekti">{e(n['projects'])}</a></li>
-        <li><a href="{pre}/#izkusnje">{e(n['exp'])}</a></li>
-        <li><a href="{pre}/#znanja">{e(n['skills'])}</a></li>
-        <li><a href="{pre}/#kontakt">{e(n['contact'])}</a></li>
-      </ul>
-    </nav>
-    <a class="lang" href="{other}" hreflang="{'en' if t['lang']=='sl' else 'sl'}" lang="{'en' if t['lang']=='sl' else 'sl'}" title="{e(t['lang_label'])}">{t['lang_name']}</a>
-  </div>
-</header>
+    return f'''<div class="bar{' bar--always' if always else ''}"><div class="bar__in"><a class="bar__name" href="{pre or ''}/">Jaka Štraser</a>{lang_switch(t, path_sl, path_en)}</div></div>
 '''
 
-def footer(t):
-    return f'''<footer class="foot"><div class="wrap"><p>{e(t['foot'])}</p></div></footer>
-<script src="/script.js?v=1" defer></script>
-</body>
-</html>
+def foot(t):
+    return f'<footer class="foot"><p>{e(t["foot"])}</p></footer>\n'
+
+def tail():
+    return f'<script src="/script.js?v={V}" defer></script>\n</body>\n</html>\n'
+
+def tags(items):
+    return '<ul class="tags">' + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>"
+
+def ext(href, label, cls="lnk"):
+    return f'<a class="{cls}" href="{href}" target="_blank" rel="noopener">{e(label)}{ARROW_UR}</a>'
+
+# ---------- vrstice projektov ----------
+def proj_row(t, key, img_html, href=None, label_hw=False, lvl=3):
+    p = t["p"][key]
+    hw = f' <span class="pill">{e(t["label_hw"])}</span>' if label_hw else ""
+    name = e(p["name"])
+    if href:
+        h3 = f'<h{lvl} class="row__t"><a class="row__a" href="{href}">{name}{ARROW_UR}</a>{hw}</h{lvl}>'
+        cls = "row row--proj"
+    else:
+        h3 = f'<h{lvl} class="row__t">{name}{hw}</h{lvl}>'
+        cls = "row row--proj row--static"
+    return f'''<li class="{cls}"><div class="row__img">{img_html}</div><div class="row__b">{h3}<p>{e(p["desc"])}</p>{tags(p["tech"])}</div></li>
 '''
 
-def btn(href, label, kind="ghost", ext=True):
-    rel = ' target="_blank" rel="noopener"' if ext else ""
-    return f'<a class="btn btn--{kind}" href="{href}"{rel}>{e(label)}</a>'
+def wip(t):
+    p = t["p"]["trip"]
+    return f'''<div class="wip"><p class="wip__h">{e(t['h_wip'])}</p><p class="wip__n"><span>{e(p['name'])}</span><span class="pill">{e(t['label_wip'])}</span></p><p class="wip__d">{e(p['desc'])}</p></div>
+'''
 
-def tech(items):
-    return '<ul class="tech">' + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>"
+CASES = (("santa", "secret-santa"), ("road", "road-alert"), ("book", "bookwithstraser"))
+def cs_url(t, slug): return f'{t["prefix"]}/projekti/{slug}.html'
+def santa_img(t, label=False):
+    alt = e(t["p"]["santa"]["alt"]) if label else ""
+    return f'<img src="/img/secret-santa.webp" width="1440" height="900" alt="{alt}" decoding="async">'
 
 # ---------- domača stran ----------
 def index(t):
-    p = t["p"]; pre = t["prefix"]
-    cs = lambda k: f'{pre}/projekti/{k}.html'
+    p = t["p"]; pre = t["prefix"]; n = t["nav"]
     out = head(t, t["title"], t["desc"], "/", "/en/")
-    out += header(t, "/", "/en/")
-    hero_btns = btn("#projekti", t["btn_projects"], "solid", False)
-    if HAS_CV: hero_btns += btn("/CV.pdf", t["btn_cv"], "ghost")
-    hero_btns += btn(GITHUB, "GitHub", "ghost")
-    if LINKEDIN: hero_btns += btn(LINKEDIN, "LinkedIn", "ghost")
-    out += f'''<main id="main">
-<section class="hero" aria-labelledby="h1">
-  <div class="wrap">
-    <p class="badge"><span class="badge__dot" aria-hidden="true"></span>{e(t['status'])}</p>
-    <h1 id="h1">Jaka Štraser</h1>
-    <p class="hero__role">{e(t['role'])}</p>
-    <p class="hero__lead">{e(t['lead'])}</p>
-    <p class="hero__loc">{e(t['loc'])}</p>
-    <div class="actions">{hero_btns}</div>
+    out += "<body>\n" + loader() + '<div class="spot" aria-hidden="true"></div>\n'
+    out += f'<a class="skip" href="#main">{e(t["skip"])}</a>\n'
+    out += bar(t, "/", "/en/")
+    social = f'<li><a href="{GITHUB}" target="_blank" rel="noopener" aria-label="GitHub">{ICON_GH}</a></li>'
+    social += f'<li><a href="mailto:{EMAIL}" aria-label="{e(t["icon_mail"])}">{ICON_MAIL}</a></li>'
+    if LINKEDIN:
+        social += f'<li><a href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="LinkedIn">{ICON_IN}</a></li>'
+    cv = f'<a class="btn" href="/CV.pdf" download>{e(t["btn_cv"])}</a>' if HAS_CV else ""
+    out += f'''<div class="shell">
+<header class="side">
+  <div class="side__top">
+    <h1 class="name">Jaka Štraser</h1>
+    <p class="role stg" style="--k:0">{e(t['role'])}</p>
+    <p class="lead stg" style="--k:1">{e(t['lead'])}</p>
+    <p class="status stg" style="--k:2"><span class="status__dot" aria-hidden="true"></span>{e(t['status'])}</p>
   </div>
+  <nav class="nav stg" style="--k:3" aria-label="{e(t['nav_label'])}">
+    <ul>
+      <li><a class="nav__a" href="#o-meni"><span class="nav__line" aria-hidden="true"></span>{e(n['about'])}</a></li>
+      <li><a class="nav__a" href="#izkusnje"><span class="nav__line" aria-hidden="true"></span>{e(n['exp'])}</a></li>
+      <li><a class="nav__a" href="#projekti"><span class="nav__line" aria-hidden="true"></span>{e(n['projects'])}</a></li>
+      <li><a class="nav__a" href="#kontakt"><span class="nav__line" aria-hidden="true"></span>{e(n['contact'])}</a></li>
+    </ul>
+  </nav>
+  <div class="side__bot">
+    <ul class="social stg" style="--k:4">{social}</ul>
+    <div class="side__act stg" style="--k:5">{lang_switch(t, "/", "/en/")}{cv}</div>
+  </div>
+</header>
+<div class="content">
+<main id="main">
+<section id="o-meni" class="sec" aria-labelledby="h-about">
+  <h2 id="h-about">{e(t['h_about'])}</h2>
+''' + "".join(f'  <p>{e(x)}</p>\n' for x in t["about"]) + f'''</section>
+
+<section id="izkusnje" class="sec" aria-labelledby="h-exp">
+  <h2 id="h-exp">{e(t['h_exp'])}</h2>
+  <ol class="list">
+''' + "".join(
+        f'    <li class="row row--exp"><p class="row__when">{e(a)}</p><div><p class="row__t">{e(b)}</p><p class="row__d">{e(c)}</p></div></li>\n'
+        for a, b, c in t["exp"]) + f'''  </ol>
 </section>
 
 <section id="projekti" class="sec" aria-labelledby="h-proj">
-  <div class="wrap">
-    <h2 id="h-proj">{e(t['h_projects'])}</h2>
-    <p class="sec__intro">{e(t['projects_intro'])}</p>
-
-    <article class="feat">
-      <a class="feat__img" href="{cs('secret-santa')}" tabindex="-1" aria-hidden="true"><img src="/img/secret-santa.webp" width="1440" height="900" alt="" loading="eager" fetchpriority="low"></a>
-      <div class="feat__txt">
-        <h3><a href="{cs('secret-santa')}">{e(p['santa']['name'])}</a></h3>
-        <p>{e(p['santa']['desc'])}</p>
-        {tech(p['santa']['tech'])}
-        <div class="actions">{btn('https://secret.jastra.si', t['demo'], 'solid')}{btn(cs('secret-santa'), t['case'], 'ghost', False)}</div>
-        <p class="note">{e(p['santa']['note'])}</p>
-      </div>
-    </article>
-
-    <div class="pair">
-      <article class="proj">
-        <div class="proj__img">{ill('road', t)}</div>
-        <h3><a href="{cs('road-alert')}">{e(p['road']['name'])}</a></h3>
-        <p>{e(p['road']['desc'])}</p>
-        {tech(p['road']['tech'])}
-        <div class="actions">{btn(cs('road-alert'), t['case'], 'ghost', False)}</div>
-      </article>
-      <article class="proj">
-        <div class="proj__img">{ill('book', t)}</div>
-        <h3><a href="{cs('bookwithstraser')}">{e(p['book']['name'])}</a></h3>
-        <p>{e(p['book']['desc'])}</p>
-        {tech(p['book']['tech'])}
-        <div class="actions">{btn(cs('bookwithstraser'), t['case'], 'ghost', False)}</div>
-      </article>
-    </div>
-
-    <article class="row">
-      <div class="row__img">{ill('meta', t)}</div>
-      <div><h3>{e(p['meta']['name'])}</h3><p>{e(p['meta']['desc'])}</p>{tech(p['meta']['tech'])}</div>
-    </article>
-    <article class="row">
-      <div class="row__img">{ill('fork', t)}</div>
-      <div><h3>{e(p['fork']['name'])} <span class="tag">{e(t['label_hw'])}</span></h3><p>{e(p['fork']['desc'])}</p>{tech(p['fork']['tech'])}</div>
-    </article>
-
-    <div class="wip">
-      <h3>{e(t['h_wip'])}</h3>
-      <article>
-        <p class="wip__name">{e(p['trip']['name'])} <span class="tag tag--wip">{e(t['label_wip'])}</span></p>
-        <p>{e(p['trip']['desc'])}</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="izkusnje" class="sec" aria-labelledby="h-exp">
-  <div class="wrap">
-    <h2 id="h-exp">{e(t['h_exp'])}</h2>
-    <ol class="timeline">
-''' + "".join(
-        f'      <li><p class="tl__t">{e(a)}</p><p class="tl__s">{e(b)}{(" · " + e(c)) if c else ""}</p></li>\n'
-        for a, b, c in t["exp"]) + f'''    </ol>
-  </div>
-</section>
-
-<section id="znanja" class="sec" aria-labelledby="h-skills">
-  <div class="wrap">
-    <h2 id="h-skills">{e(t['h_skills'])}</h2>
-    <dl class="skills">
-''' + "".join(f'      <div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>\n' for a, b in t["skills"]) + f'''    </dl>
-  </div>
+  <h2 id="h-proj">{e(t['h_projects'])}</h2>
+  <ul class="list">
+''' + proj_row(t, "santa", santa_img(t), cs_url(t, "secret-santa")) \
+    + proj_row(t, "road", ill("road"), cs_url(t, "road-alert")) \
+    + proj_row(t, "book", ill("book"), cs_url(t, "bookwithstraser")) + f'''  </ul>
+  {wip(t)}  <p class="more"><a class="lnk" href="{pre}/projekti/">{e(t['all_projects'])}{ARROW_R}</a></p>
 </section>
 
 <section id="kontakt" class="sec sec--last" aria-labelledby="h-contact">
-  <div class="wrap">
-    <h2 id="h-contact">{e(t['h_contact'])}</h2>
-    <p class="sec__intro">{e(t['contact_lead'])}</p>
-    <p class="mail"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
-    <ul class="links">
-''' + (f'      <li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li>\n' if LINKEDIN else "") + f'''      <li><a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a></li>
-''' + ('      <li><a href="/CV.pdf" target="_blank" rel="noopener">CV</a></li>\n' if HAS_CV else "") + f'''    </ul>
-  </div>
+  <h2 id="h-contact">{e(t['h_contact'])}</h2>
+  <p class="contact__h">{e(t['contact_h'])}</p>
+  <p class="contact__p">{e(t['contact_lead'])}</p>
+  <p><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a></p>
 </section>
 </main>
+{foot(t)}</div>
+</div>
 '''
-    out += footer(t)
-    return out
+    return out + tail()
+
+# ---------- stran vseh projektov ----------
+def all_projects(t):
+    pre = t["prefix"]
+    out = head(t, t["all_title"], t["all_desc"], "/projekti/", "/en/projekti/")
+    out += "<body>\n" + '<div class="spot" aria-hidden="true"></div>\n'
+    out += f'<a class="skip" href="#main">{e(t["skip"])}</a>\n'
+    out += bar(t, "/projekti/", "/en/projekti/", True)
+    out += f'''<div class="page">
+<main id="main">
+  <p class="back"><a class="lnk lnk--back" href="{pre}/#projekti">{ARROW_L}{e(t['cs']['back'])}</a></p>
+  <h1 class="page__h">{e(t['h_projects'])}</h1>
+  <p class="page__sub">{e(t['all_intro'])}</p>
+  <ul class="list list--page">
+''' + proj_row(t, "santa", santa_img(t), cs_url(t, "secret-santa"), lvl=2) \
+    + proj_row(t, "road", ill("road"), cs_url(t, "road-alert"), lvl=2) \
+    + proj_row(t, "book", ill("book"), cs_url(t, "bookwithstraser"), lvl=2) \
+    + proj_row(t, "meta", ill("meta"), lvl=2) \
+    + proj_row(t, "fork", ill("fork"), None, True, lvl=2) + f'''  </ul>
+  {wip(t)}</main>
+{foot(t)}</div>
+'''
+    return out + tail()
 
 # ---------- študije primera ----------
-def case(t, key, slug, links):
-    c = t["cs"][key]; pre = t["prefix"]
+def case(t, key, slug):
+    c = t["cs"][key]; pre = t["prefix"]; p = t["p"][key]
     sl_path = f"/projekti/{slug}.html"; en_path = f"/en/projekti/{slug}.html"
     out = head(t, f"{c['title']} | Jaka Štraser", c["meta"], sl_path, en_path, "article")
-    out += header(t, sl_path, en_path)
-    out += f'''<main id="main">
+    out += "<body>\n" + '<div class="spot" aria-hidden="true"></div>\n'
+    out += f'<a class="skip" href="#main">{e(t["skip"])}</a>\n'
+    out += bar(t, sl_path, en_path, True)
+    links = (ext("https://secret.jastra.si", t["demo"]) if key == "santa" else "") + ext(GITHUB, "GitHub")
+    meta = [(t["label_role"], e(t["role"]))]
+    if c.get("ctx"): meta.append((t["label_ctx"], e(c["ctx"])))
+    meta.append((t["label_tech"], tags(p["tech"])))
+    meta.append((t["label_links"], f'<span class="meta__links">{links}</span>'))
+    meta_html = "".join(f'<div><dt>{e(a)}</dt><dd>{b}</dd></div>' for a, b in meta)
+    shot = (f'<figure class="shot">{santa_img(t, True)}</figure>' if key == "santa"
+            else f'<figure class="shot">{ill(key, t, True)}</figure>')
+    note = e(t["cs"]["no_code"]) + ((" " + e(t["cs"]["no_demo"])) if key != "santa" else "")
+    out += f'''<div class="page">
+<main id="main">
 <article class="case">
-  <div class="wrap wrap--narrow">
-    <p class="back"><a href="{pre}/#projekti">{e(t['cs']['back'])}</a></p>
-    <h1>{e(c['title'])}</h1>
-    <p class="case__sub">{e(c['sub'])}</p>
-'''
-    if key == "santa":
-        out += f'    <figure class="shot"><img src="/img/secret-santa.webp" width="1440" height="900" alt="{e(t["p"]["santa"]["alt"])}"></figure>\n'
-    out += f'''    <section aria-labelledby="c1"><h2 id="c1">{e(t['cs']['h_problem'])}</h2><p>{e(c['problem'])}</p></section>
-    <section aria-labelledby="c2"><h2 id="c2">{e(t['cs']['h_solution'])}</h2><p>{e(c['solution'])}</p></section>
-    <section aria-labelledby="c3"><h2 id="c3">{e(t['cs']['h_arch'])}</h2>
-      {arch_svg(c['arch_nodes'], c['arch_alt'])}
-      <p class="note">{e(c['arch_note'])}</p>
-    </section>
-    <section aria-labelledby="c4"><h2 id="c4">{e(t['cs']['h_dec'])}</h2>
-      <ul class="dec">
-''' + "".join(f"        <li><strong>{e(a)}</strong> {e(b)}</li>\n" for a, b in c["decisions"]) + f'''      </ul>
-    </section>
-    <section aria-labelledby="c5"><h2 id="c5">{e(t['cs']['h_links'])}</h2>
-      <div class="actions">{links}</div>
-      <p class="note">{e(t['cs']['no_code'])}{(' ' + e(t['cs']['no_demo'])) if key != 'santa' else ''}</p>
-    </section>
-  </div>
+  <p class="back"><a class="lnk lnk--back" href="{pre}/#projekti">{ARROW_L}{e(t['cs']['back'])}</a></p>
+  <h1 class="page__h">{e(c['title'])}</h1>
+  <p class="page__sub">{e(c['sub'])}</p>
+  <dl class="meta">{meta_html}</dl>
+  {shot}
+  <section aria-labelledby="c1"><h2 id="c1">{e(t['cs']['h_problem'])}</h2><p>{e(c['problem'])}</p></section>
+  <section aria-labelledby="c2"><h2 id="c2">{e(t['cs']['h_solution'])}</h2><p>{e(c['solution'])}</p></section>
+  <section aria-labelledby="c3"><h2 id="c3">{e(t['cs']['h_arch'])}</h2>
+    {arch_svg(c['arch_nodes'], c['arch_alt'])}
+    <p class="note">{e(c['arch_note'])}</p>
+  </section>
+  <section aria-labelledby="c4"><h2 id="c4">{e(t['cs']['h_dec'])}</h2>
+    <ul class="dec">
+''' + "".join(f"      <li><strong>{e(a)}</strong> {e(b)}</li>\n" for a, b in c["decisions"]) + f'''    </ul>
+    <p class="note">{note}</p>
+  </section>
 </article>
 </main>
+{foot(t)}</div>
 '''
-    out += footer(t)
-    return out
+    return out + tail()
 
 for lang in ("sl", "en"):
     t = T[lang]; pre = t["prefix"]
+    d = pre[1:] + "/" if pre else ""
     write(("en/index.html" if pre else "index.html"), index(t))
-    for key, slug in (("santa", "secret-santa"), ("road", "road-alert"), ("book", "bookwithstraser")):
-        links = btn("https://secret.jastra.si", t["demo"], "solid") if key == "santa" else ""
-        links += btn(GITHUB, "GitHub", "ghost")
-        write(f"{pre[1:]+'/' if pre else ''}projekti/{slug}.html", case(t, key, slug, links))
+    write(f"{d}projekti/index.html", all_projects(t))
+    for key, slug in CASES:
+        write(f"{d}projekti/{slug}.html", case(t, key, slug))
 
 # sitemap + robots
-urls = ["/", "/en/"] + [f"{p}/projekti/{s}.html" for p in ("", "/en") for s in ("secret-santa", "road-alert", "bookwithstraser")]
+urls = ["/", "/en/", "/projekti/", "/en/projekti/"] + [f"{p}/projekti/{s}.html" for p in ("", "/en") for _, s in CASES]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n"
 write("sitemap.xml", sm)
 write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")

@@ -5,6 +5,7 @@ HTML datoteke pa so ustvarjene iz dveh skript v tej mapi, da sta slovenska in an
 
 - `content.py` : vsa besedila v SL in EN, povezave in podatki (`LINKEDIN`, `HAS_CV`, projekti, časovnica, študije primera).
 - `gen.py` : predloge in ilustracije; iz `content.py` ustvari HTML.
+- `contrast.py` : preveri WCAG AA kontrast barv teme (`python tools/contrast.py`).
 
 ## Ponovna izdelava
 
@@ -15,14 +16,14 @@ Potrebuješ samo Python 3 (brez dodatnih paketov). V korenu repozitorija:
 To prepiše:
 
 - `index.html`, `en/index.html`
-- `projekti/*.html`, `en/projekti/*.html`
+- `projekti/*.html` (vključno z `index.html`), `en/projekti/*.html`
 - `sitemap.xml`, `robots.txt`
 
 Drug izhodni imenik podaš kot argument: `python tools/gen.py ../izhod`.
 
 ## Kaj generator ne ustvari
 
-`style.css`, `script.js`, `img/`, `og.png`, `favicon.svg`, `favicon-32.png` in `apple-touch-icon.png` so običajne datoteke, ki jih urejaš neposredno.
+`style.css`, `script.js`, `fonts/` (Geist iz Google Fonts), `img/`, `og.png`, `favicon.svg`, `favicon-32.png` in `apple-touch-icon.png` so običajne datoteke, ki jih urejaš neposredno.
 
 ## Pogosta opravila
 
