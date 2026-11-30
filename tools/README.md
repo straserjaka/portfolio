@@ -23,7 +23,7 @@ Drug izhodni imenik podaš kot argument: `python tools/gen.py ../izhod`.
 
 ## Kaj generator ne ustvari
 
-`style.css`, `script.js`, `fonts/` (Geist iz Google Fonts), `img/`, `og.png`, `favicon.svg`, `favicon-32.png` in `apple-touch-icon.png` so običajne datoteke, ki jih urejaš neposredno.
+`style.css`, `fonts/` (IBM Plex Sans iz Google Fonts), `img/jaka.webp` (iz CV.pdf), `img/`, `og.png`, `favicon.svg`, `favicon-32.png` in `apple-touch-icon.png` so običajne datoteke, ki jih urejaš neposredno.
 
 ## Pogosta opravila
 
