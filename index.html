@@ -1,316 +1,171 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="sl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jaka Štraser, full-stack razvijalec</title>
-  <meta name="description" content="Jaka Štraser, full-stack razvijalec iz Ptuja. Študent smeri Informatika in tehnologije komuniciranja na FERI. Iščem poletno in redno delo.">
-  <meta name="theme-color" content="#F2F0EB">
-  <meta property="og:title" content="Jaka Štraser, full-stack razvijalec">
-  <meta property="og:description" content="Full-stack razvijalec, študent Informatike in tehnologij komuniciranja na FERI.">
-  <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121212'/%3E%3Cpath d='M18 8v10.5a4.5 4.5 0 0 1-4.5 4.5H12' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='22.5' cy='22.5' r='1.9' fill='%23fff'/%3E%3C/svg%3E">
-  <script>
-    /* Gibanje vklopimo samo, če JS deluje in uporabnik ni zahteval manj gibanja. */
-    (function () {
-      var d = document.documentElement;
-      d.classList.add('js');
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion', 'loading');
-    })();
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="style.css?v=10">
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaka Štraser, full-stack razvijalec</title>
+<meta name="description" content="Jaka Štraser, full-stack razvijalec iz Ptuja. Spletne in mobilne aplikacije od baze do vmesnika. Odprt za poletno in redno delo.">
+<meta name="theme-color" content="#f5faf6">
+<link rel="canonical" href="https://jastra.si/">
+<link rel="alternate" hreflang="sl" href="https://jastra.si/">
+<link rel="alternate" hreflang="en" href="https://jastra.si/en/">
+<link rel="alternate" hreflang="x-default" href="https://jastra.si/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jaka Štraser">
+<meta property="og:title" content="Jaka Štraser, full-stack razvijalec">
+<meta property="og:description" content="Jaka Štraser, full-stack razvijalec iz Ptuja. Spletne in mobilne aplikacije od baze do vmesnika. Odprt za poletno in redno delo.">
+<meta property="og:url" content="https://jastra.si/">
+<meta property="og:locale" content="sl_SI">
+<meta property="og:image" content="https://jastra.si/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jaka Štraser, Full-stack razvijalec, jastra.si">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jaka Štraser, full-stack razvijalec">
+<meta name="twitter:description" content="Jaka Štraser, full-stack razvijalec iz Ptuja. Spletne in mobilne aplikacije od baze do vmesnika. Odprt za poletno in redno delo.">
+<meta name="twitter:image" content="https://jastra.si/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css?v=1">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-  <a class="skip" href="#projekti">Preskoči na vsebino</a>
-
-  <!-- NALAGANJE: kratek (največ ~1 s), nikoli ne zaklene drsenja. -->
-  <div class="loader" aria-hidden="true">
-    <svg class="loader__mark" viewBox="0 0 32 32" fill="none">
-      <rect x="1" y="1" width="30" height="30" rx="8" pathLength="1"/>
-      <path d="M18 8v10.5a4.5 4.5 0 0 1-4.5 4.5H12" pathLength="1"/>
-      <circle cx="22.5" cy="22.5" r="1.9"/>
-    </svg>
-  </div>
-
-  <!-- KAZALO: navigacija je indeks predmetov in skoči na vsakega -->
-  <header class="index" id="index">
-    <a class="index__brand" href="#top" aria-label="Jaka Štraser, na vrh">
-      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" stroke="currentColor" stroke-width="1.6"/><path d="M18 8v10.5a4.5 4.5 0 0 1-4.5 4.5H12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="22.5" cy="22.5" r="1.9" fill="currentColor"/></svg>
-      <span>Jaka Štraser</span>
-    </a>
-    <nav class="index__nav" aria-label="Kazalo">
-      <a class="index__obj" href="#tripplaner">TripPlaner</a>
-      <a class="index__obj" href="#bookwithstraser">BookWithStraser</a>
-      <a class="index__obj" href="#roadalert">Road Alert</a>
-      <a class="index__obj" href="#metacleaner">metaCleaner</a>
-      <a href="#projekti" class="index__grp">Projekti</a>
-      <a href="#pot">Pot</a>
-      <a href="#kontakt">Kontakt</a>
+<a class="skip" href="#main">Preskoči na vsebino</a>
+<canvas id="dots" aria-hidden="true"></canvas>
+<header class="top">
+  <div class="top__in">
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true">jš</span><span class="brand__name">Jaka Štraser</span></a>
+    <nav aria-label="Glavna navigacija">
+      <ul>
+        <li><a href="/#projekti">Projekti</a></li>
+        <li><a href="/#izkusnje">Izkušnje</a></li>
+        <li><a href="/#znanja">Znanja</a></li>
+        <li><a href="/#kontakt">Kontakt</a></li>
+      </ul>
     </nav>
-    <span class="index__bar" aria-hidden="true"></span>
-  </header>
+    <a class="lang" href="/en/" hreflang="en" lang="en" title="Switch to English">EN</a>
+  </div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <p class="badge"><span class="badge__dot" aria-hidden="true"></span>Odprt za poletno in redno delo</p>
+    <h1 id="h1">Jaka Štraser</h1>
+    <p class="hero__role">Full-stack razvijalec</p>
+    <p class="hero__lead">Gradim spletne in mobilne aplikacije, od baze do vmesnika.</p>
+    <p class="hero__loc">Ptuj / Maribor</p>
+    <div class="actions"><a class="btn btn--solid" href="#projekti">Poglej projekte</a><a class="btn btn--ghost" href="/CV.pdf" target="_blank" rel="noopener">Prenesi CV</a><a class="btn btn--ghost" href="https://github.com/straserjaka" target="_blank" rel="noopener">GitHub</a></div>
+  </div>
+</section>
 
-  <main>
+<section id="projekti" class="sec" aria-labelledby="h-proj">
+  <div class="wrap">
+    <h2 id="h-proj">Projekti</h2>
+    <p class="sec__intro">Izbor del, ki sem jih zares zgradil.</p>
 
-    <!-- UVOD -->
-    <section class="hero" id="top" aria-label="Uvod">
-      <div class="wrap hero__wrap">
-        <p class="status">Na voljo za delo</p>
-        <h1 class="name">Jaka Štraser</h1>
-        <div class="hero__row">
-          <p class="hero__lead">Full-stack razvijalec. Gradim vse od podatkov do zaslona: bazo, strežnik in vmesnik.</p>
-          <dl class="meta">
-            <div><dt>Kraj</dt><dd>Ptuj, Slovenija</dd></div>
-            <div><dt>Študij</dt><dd>FERI, Univerza v Mariboru</dd></div>
-            <div><dt>Iščem</dt><dd>Poletno in redno delo</dd></div>
-            <div><dt>Sklad</dt><dd>MongoDB, SQL, Node.js, Python, C++, Angular, React, Flutter</dd></div>
-          </dl>
-        </div>
+    <article class="feat">
+      <a class="feat__img" href="/projekti/secret-santa.html" tabindex="-1" aria-hidden="true"><img src="/img/secret-santa.webp" width="1440" height="900" alt="" loading="eager" fetchpriority="low"></a>
+      <div class="feat__txt">
+        <h3><a href="/projekti/secret-santa.html">Secret Santa seznam želja</a></h3>
+        <p>Spletna aplikacija za skupino prijateljev: vsak naloži slike svojih želja, drugi pa jih označijo kot rezervirane. Skupine imajo ločene kode in ločene podatke.</p>
+        <ul class="tech"><li>JavaScript</li><li>Cloudflare Pages Functions</li><li>D1</li><li>KV</li></ul>
+        <div class="actions"><a class="btn btn--solid" href="https://secret.jastra.si" target="_blank" rel="noopener">Demo</a><a class="btn btn--ghost" href="/projekti/secret-santa.html">Študija primera</a></div>
+        <p class="note">Za vstop je potrebna koda skupine.</p>
       </div>
-    </section>
+    </article>
 
-    <h2 class="sr" id="projekti">Projekti</h2>
+    <div class="pair">
+      <article class="proj">
+        <div class="proj__img"><svg viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Ilustracija: zemljevid cest z označenimi opozorili."><rect width="400" height="300" fill="#e3efe7"/>
+<path d="M-10 90C90 70 170 150 410 110" stroke="#fff" stroke-width="14" fill="none"/>
+<path d="M60 310C90 220 170 190 210 130S300 30 330 -10" stroke="#fff" stroke-width="14" fill="none"/>
+<path d="M-10 240C110 250 220 215 410 255" stroke="#fff" stroke-width="10" fill="none"/>
+<g fill="#2e7d55" stroke="#f5faf6" stroke-width="3"><circle cx="118" cy="108" r="11"/><circle cx="214" cy="128" r="11"/><circle cx="300" cy="62" r="11"/><circle cx="170" cy="236" r="11"/></g>
+<rect x="232" y="196" width="130" height="54" rx="10" fill="#f5faf6" stroke="#14281d" stroke-width="2"/>
+<rect x="248" y="212" width="70" height="7" rx="3.5" fill="#14281d"/><rect x="248" y="228" width="98" height="6" rx="3" fill="#2e7d55" opacity=".6"/></svg></div>
+        <h3><a href="/projekti/road-alert.html">Road Alert</a></h3>
+        <p>Flutter aplikacija s prometnimi podatki za Slovenijo v realnem času. Zaključni projekt v srednji šoli.</p>
+        <ul class="tech"><li>Flutter</li><li>Dart</li><li>flutter_map</li><li>Hive</li></ul>
+        <div class="actions"><a class="btn btn--ghost" href="/projekti/road-alert.html">Študija primera</a></div>
+      </article>
+      <article class="proj">
+        <div class="proj__img"><svg viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Ilustracija: zemljevid iz pik z letalsko povezavo."><rect width="400" height="300" fill="#e3efe7"/>
+<g fill="#14281d" opacity=".28"><circle cx="38" cy="115" r="2.3"/><circle cx="38" cy="130" r="2.3"/><circle cx="38" cy="146" r="2.3"/><circle cx="38" cy="162" r="2.3"/><circle cx="38" cy="177" r="2.3"/><circle cx="53" cy="100" r="2.3"/><circle cx="53" cy="115" r="2.3"/><circle cx="53" cy="130" r="2.3"/><circle cx="53" cy="146" r="2.3"/><circle cx="53" cy="162" r="2.3"/><circle cx="53" cy="177" r="2.3"/><circle cx="53" cy="192" r="2.3"/><circle cx="53" cy="208" r="2.3"/><circle cx="68" cy="84" r="2.3"/><circle cx="68" cy="100" r="2.3"/><circle cx="68" cy="115" r="2.3"/><circle cx="68" cy="130" r="2.3"/><circle cx="68" cy="146" r="2.3"/><circle cx="68" cy="162" r="2.3"/><circle cx="68" cy="177" r="2.3"/><circle cx="68" cy="192" r="2.3"/><circle cx="68" cy="208" r="2.3"/><circle cx="84" cy="68" r="2.3"/><circle cx="84" cy="84" r="2.3"/><circle cx="84" cy="100" r="2.3"/><circle cx="84" cy="115" r="2.3"/><circle cx="84" cy="130" r="2.3"/><circle cx="84" cy="146" r="2.3"/><circle cx="84" cy="162" r="2.3"/><circle cx="84" cy="177" r="2.3"/><circle cx="84" cy="192" r="2.3"/><circle cx="84" cy="208" r="2.3"/><circle cx="84" cy="224" r="2.3"/><circle cx="100" cy="68" r="2.3"/><circle cx="100" cy="84" r="2.3"/><circle cx="100" cy="100" r="2.3"/><circle cx="100" cy="115" r="2.3"/><circle cx="100" cy="130" r="2.3"/><circle cx="100" cy="146" r="2.3"/><circle cx="100" cy="162" r="2.3"/><circle cx="100" cy="177" r="2.3"/><circle cx="100" cy="224" r="2.3"/><circle cx="100" cy="239" r="2.3"/><circle cx="115" cy="68" r="2.3"/><circle cx="115" cy="84" r="2.3"/><circle cx="115" cy="100" r="2.3"/><circle cx="115" cy="115" r="2.3"/><circle cx="115" cy="130" r="2.3"/><circle cx="115" cy="146" r="2.3"/><circle cx="115" cy="162" r="2.3"/><circle cx="115" cy="239" r="2.3"/><circle cx="130" cy="53" r="2.3"/><circle cx="130" cy="68" r="2.3"/><circle cx="130" cy="84" r="2.3"/><circle cx="130" cy="100" r="2.3"/><circle cx="130" cy="115" r="2.3"/><circle cx="130" cy="130" r="2.3"/><circle cx="130" cy="146" r="2.3"/><circle cx="130" cy="162" r="2.3"/><circle cx="130" cy="239" r="2.3"/><circle cx="146" cy="53" r="2.3"/><circle cx="146" cy="68" r="2.3"/><circle cx="146" cy="84" r="2.3"/><circle cx="146" cy="100" r="2.3"/><circle cx="146" cy="115" r="2.3"/><circle cx="146" cy="130" r="2.3"/><circle cx="146" cy="146" r="2.3"/><circle cx="146" cy="162" r="2.3"/><circle cx="146" cy="177" r="2.3"/><circle cx="146" cy="224" r="2.3"/><circle cx="146" cy="239" r="2.3"/><circle cx="146" cy="254" r="2.3"/><circle cx="162" cy="53" r="2.3"/><circle cx="162" cy="68" r="2.3"/><circle cx="162" cy="84" r="2.3"/><circle cx="162" cy="100" r="2.3"/><circle cx="162" cy="115" r="2.3"/><circle cx="162" cy="130" r="2.3"/><circle cx="162" cy="146" r="2.3"/><circle cx="162" cy="162" r="2.3"/><circle cx="162" cy="177" r="2.3"/><circle cx="162" cy="192" r="2.3"/><circle cx="162" cy="208" r="2.3"/><circle cx="162" cy="224" r="2.3"/><circle cx="162" cy="239" r="2.3"/><circle cx="162" cy="254" r="2.3"/><circle cx="177" cy="53" r="2.3"/><circle cx="177" cy="68" r="2.3"/><circle cx="177" cy="84" r="2.3"/><circle cx="177" cy="100" r="2.3"/><circle cx="177" cy="115" r="2.3"/><circle cx="177" cy="130" r="2.3"/><circle cx="177" cy="146" r="2.3"/><circle cx="177" cy="162" r="2.3"/><circle cx="177" cy="177" r="2.3"/><circle cx="177" cy="192" r="2.3"/><circle cx="177" cy="208" r="2.3"/><circle cx="177" cy="224" r="2.3"/><circle cx="177" cy="239" r="2.3"/><circle cx="177" cy="254" r="2.3"/><circle cx="192" cy="53" r="2.3"/><circle cx="192" cy="68" r="2.3"/><circle cx="192" cy="84" r="2.3"/><circle cx="192" cy="100" r="2.3"/><circle cx="192" cy="115" r="2.3"/><circle cx="192" cy="130" r="2.3"/><circle cx="192" cy="146" r="2.3"/><circle cx="192" cy="162" r="2.3"/><circle cx="192" cy="177" r="2.3"/><circle cx="192" cy="192" r="2.3"/><circle cx="192" cy="208" r="2.3"/><circle cx="192" cy="224" r="2.3"/><circle cx="192" cy="239" r="2.3"/><circle cx="192" cy="254" r="2.3"/><circle cx="208" cy="53" r="2.3"/><circle cx="208" cy="68" r="2.3"/><circle cx="208" cy="84" r="2.3"/><circle cx="208" cy="100" r="2.3"/><circle cx="208" cy="115" r="2.3"/><circle cx="208" cy="130" r="2.3"/><circle cx="208" cy="146" r="2.3"/><circle cx="208" cy="162" r="2.3"/><circle cx="208" cy="177" r="2.3"/><circle cx="208" cy="192" r="2.3"/><circle cx="208" cy="208" r="2.3"/><circle cx="208" cy="224" r="2.3"/><circle cx="208" cy="239" r="2.3"/><circle cx="208" cy="254" r="2.3"/><circle cx="224" cy="53" r="2.3"/><circle cx="224" cy="68" r="2.3"/><circle cx="224" cy="84" r="2.3"/><circle cx="224" cy="100" r="2.3"/><circle cx="224" cy="115" r="2.3"/><circle cx="224" cy="130" r="2.3"/><circle cx="224" cy="146" r="2.3"/><circle cx="224" cy="162" r="2.3"/><circle cx="224" cy="177" r="2.3"/><circle cx="224" cy="192" r="2.3"/><circle cx="224" cy="208" r="2.3"/><circle cx="224" cy="224" r="2.3"/><circle cx="224" cy="239" r="2.3"/><circle cx="224" cy="254" r="2.3"/><circle cx="239" cy="53" r="2.3"/><circle cx="239" cy="68" r="2.3"/><circle cx="239" cy="84" r="2.3"/><circle cx="239" cy="100" r="2.3"/><circle cx="239" cy="115" r="2.3"/><circle cx="239" cy="130" r="2.3"/><circle cx="239" cy="146" r="2.3"/><circle cx="239" cy="162" r="2.3"/><circle cx="239" cy="177" r="2.3"/><circle cx="239" cy="192" r="2.3"/><circle cx="239" cy="208" r="2.3"/><circle cx="239" cy="224" r="2.3"/><circle cx="239" cy="239" r="2.3"/><circle cx="239" cy="254" r="2.3"/><circle cx="254" cy="53" r="2.3"/><circle cx="254" cy="68" r="2.3"/><circle cx="254" cy="84" r="2.3"/><circle cx="254" cy="100" r="2.3"/><circle cx="254" cy="115" r="2.3"/><circle cx="254" cy="130" r="2.3"/><circle cx="254" cy="146" r="2.3"/><circle cx="254" cy="162" r="2.3"/><circle cx="254" cy="177" r="2.3"/><circle cx="254" cy="192" r="2.3"/><circle cx="254" cy="208" r="2.3"/><circle cx="254" cy="224" r="2.3"/><circle cx="254" cy="239" r="2.3"/><circle cx="254" cy="254" r="2.3"/><circle cx="270" cy="53" r="2.3"/><circle cx="270" cy="68" r="2.3"/><circle cx="270" cy="84" r="2.3"/><circle cx="270" cy="100" r="2.3"/><circle cx="270" cy="115" r="2.3"/><circle cx="270" cy="130" r="2.3"/><circle cx="270" cy="146" r="2.3"/><circle cx="270" cy="162" r="2.3"/><circle cx="270" cy="177" r="2.3"/><circle cx="270" cy="192" r="2.3"/><circle cx="270" cy="208" r="2.3"/><circle cx="270" cy="224" r="2.3"/><circle cx="270" cy="239" r="2.3"/><circle cx="286" cy="68" r="2.3"/><circle cx="286" cy="84" r="2.3"/><circle cx="286" cy="100" r="2.3"/><circle cx="286" cy="115" r="2.3"/><circle cx="286" cy="130" r="2.3"/><circle cx="286" cy="146" r="2.3"/><circle cx="286" cy="162" r="2.3"/><circle cx="286" cy="177" r="2.3"/><circle cx="286" cy="192" r="2.3"/><circle cx="286" cy="208" r="2.3"/><circle cx="286" cy="224" r="2.3"/><circle cx="286" cy="239" r="2.3"/><circle cx="301" cy="68" r="2.3"/><circle cx="301" cy="84" r="2.3"/><circle cx="301" cy="100" r="2.3"/><circle cx="301" cy="115" r="2.3"/><circle cx="301" cy="130" r="2.3"/><circle cx="301" cy="146" r="2.3"/><circle cx="301" cy="162" r="2.3"/><circle cx="301" cy="177" r="2.3"/><circle cx="301" cy="192" r="2.3"/><circle cx="301" cy="208" r="2.3"/><circle cx="301" cy="224" r="2.3"/><circle cx="301" cy="239" r="2.3"/><circle cx="316" cy="68" r="2.3"/><circle cx="316" cy="84" r="2.3"/><circle cx="316" cy="100" r="2.3"/><circle cx="316" cy="115" r="2.3"/><circle cx="316" cy="130" r="2.3"/><circle cx="316" cy="146" r="2.3"/><circle cx="316" cy="162" r="2.3"/><circle cx="316" cy="177" r="2.3"/><circle cx="316" cy="192" r="2.3"/><circle cx="316" cy="208" r="2.3"/><circle cx="316" cy="224" r="2.3"/><circle cx="332" cy="84" r="2.3"/><circle cx="332" cy="100" r="2.3"/><circle cx="332" cy="115" r="2.3"/><circle cx="332" cy="130" r="2.3"/><circle cx="332" cy="146" r="2.3"/><circle cx="332" cy="162" r="2.3"/><circle cx="332" cy="177" r="2.3"/><circle cx="332" cy="192" r="2.3"/><circle cx="332" cy="208" r="2.3"/><circle cx="348" cy="100" r="2.3"/><circle cx="348" cy="115" r="2.3"/><circle cx="348" cy="130" r="2.3"/><circle cx="348" cy="146" r="2.3"/><circle cx="348" cy="162" r="2.3"/><circle cx="348" cy="177" r="2.3"/><circle cx="348" cy="192" r="2.3"/><circle cx="348" cy="208" r="2.3"/><circle cx="363" cy="115" r="2.3"/><circle cx="363" cy="130" r="2.3"/><circle cx="363" cy="146" r="2.3"/><circle cx="363" cy="162" r="2.3"/><circle cx="363" cy="177" r="2.3"/></g>
+<path d="M130 190Q215 70 300 110" stroke="#2e7d55" stroke-width="3" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/>
+<circle cx="130" cy="190" r="9" fill="#14281d" stroke="#f5faf6" stroke-width="3"/><circle cx="300" cy="110" r="11" fill="#2e7d55" stroke="#f5faf6" stroke-width="3"/></svg></div>
+        <h3><a href="/projekti/bookwithstraser.html">BookWithStraser</a></h3>
+        <p>Platforma za spletne rezervacije nastanitev in letov z zemljevidom.</p>
+        <ul class="tech"><li>Angular</li><li>Node.js</li><li>MongoDB</li></ul>
+        <div class="actions"><a class="btn btn--ghost" href="/projekti/bookwithstraser.html">Študija primera</a></div>
+      </article>
+    </div>
 
-    <!-- PREDMET: TripPlaner -->
-    <section class="plate" id="tripplaner" data-spec="route" aria-labelledby="h-trip">
-      <div class="wrap plate__wrap">
-        <div class="plate__label">
-          <h3 class="plate__name" id="h-trip">TripPlaner</h3>
-          <dl class="schema">
-            <div><dt>Vrsta</dt><dd>Lastni projekt</dd></div>
-            <div><dt>Namen</dt><dd>Načrtovanje izletov v hribe: pot, parkiranje in mnenja drugih planincev na enem mestu.</dd></div>
-            <div><dt>Tehnologije</dt><dd>Full-stack</dd></div>
-            <div><dt>Področje</dt><dd>Planinske poti</dd></div>
-          </dl>
-        </div>
-        <figure class="plate__spec">
-          <div class="spec spec--route">
-            <div class="spec__head"><span>Višinski profil</span><span data-route-name>Vzorčna pot</span></div>
-            <svg class="route" viewBox="0 0 800 330" role="img" aria-label="Višinski profil vzorčne poti, marker se pomika po poti med drsenjem">
-              <g class="route__grid"></g>
-              <path class="route__area" d=""/>
-              <path class="route__line" d="" pathLength="1"/>
-              <line class="route__rule" x1="0" y1="0" x2="0" y2="330"/>
-              <circle class="route__dot" r="7" cx="0" cy="0"/>
-            </svg>
-            <dl class="readout">
-              <div><dt>Razdalja</dt><dd data-r="km">0,0 km</dd></div>
-              <div><dt>Višina</dt><dd data-r="alt">0 m</dd></div>
-              <div><dt>Skupni vzpon</dt><dd data-r="up">0 m</dd></div>
-            </dl>
-          </div>
-          <figcaption>Vzorčni podatki. Z miško ali prstom premikaš marker po poti.</figcaption>
-        </figure>
-      </div>
-    </section>
+    <article class="row">
+      <div class="row__img"><svg viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Ilustracija: slika z vrsticami metapodatkov, ki se brišejo."><rect width="400" height="300" fill="#e3efe7"/>
+<rect x="72" y="36" width="256" height="228" rx="14" fill="#f5faf6" stroke="#14281d" stroke-width="2"/>
+<rect x="92" y="54" width="216" height="80" rx="8" fill="#2e7d55" opacity=".25"/><path d="M92 124l50-40 40 30 36-24 90 34v0" fill="#2e7d55" opacity=".6"/><circle cx="268" cy="80" r="9" fill="#f5faf6"/>
+<rect x="96" y="150" width="120" height="8" rx="4" fill="#14281d" opacity="0.5"/><rect x="96" y="172" width="90" height="8" rx="4" fill="#14281d" opacity="0.18"/><path d="M92 176H190" stroke="#2e7d55" stroke-width="3" stroke-linecap="round"/><rect x="96" y="194" width="140" height="8" rx="4" fill="#14281d" opacity="0.18"/><path d="M92 198H240" stroke="#2e7d55" stroke-width="3" stroke-linecap="round"/><rect x="96" y="216" width="100" height="8" rx="4" fill="#14281d" opacity="0.18"/><path d="M92 220H200" stroke="#2e7d55" stroke-width="3" stroke-linecap="round"/><rect x="96" y="238" width="80" height="8" rx="4" fill="#14281d" opacity="0.5"/></svg></div>
+      <div><h3>metaCleaner</h3><p>Orodje za odstranjevanje metapodatkov iz slik.</p><ul class="tech"><li>C++</li><li>JavaScript</li></ul></div>
+    </article>
+    <article class="row">
+      <div class="row__img"><svg viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Ilustracija: robot na črti s paleto, pogled od zgoraj."><rect width="400" height="300" fill="#e3efe7"/>
+<path d="M30 230H190Q250 230 250 170V110Q250 70 290 70H380" stroke="#14281d" stroke-width="12" fill="none" stroke-linecap="round"/>
+<g transform="translate(96 200)"><rect x="0" y="0" width="74" height="60" rx="10" fill="#2e7d55"/><rect x="74" y="8" width="8" height="44" fill="#14281d"/><rect x="82" y="12" width="28" height="6" fill="#14281d"/><rect x="82" y="42" width="28" height="6" fill="#14281d"/><circle cx="16" cy="30" r="6" fill="#f5faf6"/></g>
+<rect x="300" y="40" width="64" height="48" rx="6" fill="#f5faf6" stroke="#14281d" stroke-width="2"/><path d="M300 56H364M300 72H364" stroke="#14281d" stroke-width="2" opacity=".4"/></svg></div>
+      <div><h3>Avtonomni viličar <span class="tag">Strojna oprema</span></h3><p>Robot, ki sledi črti, pobere paleto in jo dostavi. Upravljanje prek Bluetootha s telefona. Ohišje je 3D-tiskano, paleto dvigne vreteno M4.</p><ul class="tech"><li>Arduino Nano ESP32</li><li>5-kanalni IR senzor</li><li>HC-SR04</li><li>N20 motorji</li></ul></div>
+    </article>
 
-    <!-- PREDMET: BookWithStraser (vrhunec, temna plošča) -->
-    <section class="plate plate--peak" id="bookwithstraser" data-spec="book" aria-labelledby="h-book">
-      <div class="wrap plate__wrap">
-        <div class="plate__label">
-          <h3 class="plate__name" id="h-book">BookWithStraser</h3>
-          <dl class="schema">
-            <div><dt>Vrsta</dt><dd>Spletna aplikacija</dd></div>
-            <div><dt>Namen</dt><dd>Rezervacija letov in nastanitev z interaktivnim zemljevidom lokacij.</dd></div>
-            <div><dt>Tehnologije</dt><dd>Angular, Node.js, Express, MongoDB, SCSS</dd></div>
-            <div><dt>Leto</dt><dd>2024–2025, maturitetni izdelek</dd></div>
-          </dl>
-        </div>
-        <figure class="plate__spec">
-          <div class="spec spec--book">
-            <div class="spec__head"><span>Zemljevid</span><span data-map-count>0 lokacij</span></div>
-            <div class="chips" role="group" aria-label="Filter iskanja">
-              <button class="chip" type="button" data-filter="vse" aria-pressed="true">Vse</button>
-              <button class="chip" type="button" data-filter="let" aria-pressed="false">Leti</button>
-              <button class="chip" type="button" data-filter="nastanitev" aria-pressed="false">Nastanitve</button>
-            </div>
-            <svg class="map" viewBox="0 0 800 500" role="img" aria-label="Shematski zemljevid Evrope, narisan s pikami, z leti iz Ljubljane in nastanitvami glede na izbrani filter">
-              <defs><pattern id="land-dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="6.5" cy="6.5" r="1.7"/></pattern></defs>
-              <path class="map__land" d=""/>
-              <g class="map__arcs"></g>
-              <g class="map__pins"></g>
-            </svg>
-            <div class="book__bar">
-              <p class="book__msg" data-map-msg role="status" aria-live="polite">Izberi filter ali lokacijo.</p>
-            </div>
-          </div>
-          <figcaption>Vzorčne lokacije, shematski prikaz. Drsenje samo išče in menja filter; klik na filter ali lokacijo prevzame nadzor.</figcaption>
-        </figure>
-      </div>
-    </section>
+    <div class="wip">
+      <h3>Trenutno gradim</h3>
+      <article>
+        <p class="wip__name">TripPlaner <span class="tag tag--wip">V razvoju</span></p>
+        <p>Aplikacija za načrtovanje izletov v hribe: kje parkirati, mnenja ljudi, ki so pot že prehodili, in ključni podatki o poti.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <!-- PREDMET: Road Alert -->
-    <section class="plate" id="roadalert" data-spec="alerts" aria-labelledby="h-road">
-      <div class="wrap plate__wrap">
-        <div class="plate__label">
-          <h3 class="plate__name" id="h-road">Road Alert</h3>
-          <dl class="schema">
-            <div><dt>Vrsta</dt><dd>Mobilna aplikacija</dd></div>
-            <div><dt>Namen</dt><dd>Promet v Sloveniji v realnem času: zastoji, dela na cesti in opozorila.</dd></div>
-            <div><dt>Tehnologije</dt><dd>Flutter, Dart, API</dd></div>
-          </dl>
-        </div>
-        <figure class="plate__spec">
-          <div class="spec spec--alerts">
-            <div class="spec__head"><span>Promet</span><span data-alert-count>0 opozoril</span></div>
-            <div class="alerts">
-              <svg class="alerts__map" viewBox="0 0 300 300" role="img" aria-label="Shematski zemljevid cest z označenimi opozorili">
-                <path class="rd" d="M10 70 C90 60 150 120 290 90"/>
-                <path class="rd" d="M40 290 C70 200 130 170 160 120 S230 40 250 10"/>
-                <path class="rd" d="M10 220 C100 230 170 200 290 240"/>
-                <g class="alerts__pins"></g>
-              </svg>
-              <ol class="alerts__list"></ol>
-            </div>
-          </div>
-          <figcaption>Vzorčni podatki, shematski prikaz. Opozorila prihajajo med drsenjem; klik jih označi na zemljevidu.</figcaption>
-        </figure>
-      </div>
-    </section>
+<section id="izkusnje" class="sec" aria-labelledby="h-exp">
+  <div class="wrap">
+    <h2 id="h-exp">Izkušnje</h2>
+    <ol class="timeline">
+      <li><p class="tl__t">FERI Maribor</p><p class="tl__s">Informatika in tehnologije komuniciranja · zdaj</p></li>
+      <li><p class="tl__t">ACM Web Programming Competition</p><p class="tl__s">Tekmovanje v spletnem programiranju · 2026</p></li>
+      <li><p class="tl__t">Talum d.d.</p><p class="tl__s">Delovna praksa</p></li>
+      <li><p class="tl__t">Elektro in računalniška šola Ptuj</p><p class="tl__s">Smer računalništvo</p></li>
+    </ol>
+  </div>
+</section>
 
-    <!-- PREDMET: metaCleaner -->
-    <section class="plate" id="metacleaner" data-spec="meta" aria-labelledby="h-meta">
-      <div class="wrap plate__wrap">
-        <div class="plate__label">
-          <h3 class="plate__name" id="h-meta">metaCleaner</h3>
-          <dl class="schema">
-            <div><dt>Vrsta</dt><dd>Orodje</dd></div>
-            <div><dt>Namen</dt><dd>Odstrani metapodatke iz slik, da jih lahko zasebno deliš.</dd></div>
-            <div><dt>Tehnologije</dt><dd>C++, JavaScript</dd></div>
-          </dl>
-        </div>
-        <figure class="plate__spec">
-          <div class="spec spec--meta">
-            <div class="spec__head"><span>IMG_0412.jpg</span><span data-meta-count>Odstranjeno 0 / 6</span></div>
-            <table class="meta-table">
-              <tbody data-meta></tbody>
-            </table>
-            <div class="book__bar">
-              <p class="book__msg" data-meta-msg role="status" aria-live="polite">Metapodatki so še v sliki.</p>
-              <button class="book__btn" type="button" data-meta-toggle>Očisti</button>
-            </div>
-          </div>
-          <figcaption>Vzorčni metapodatki. Drsenje jih briše vrstico za vrstico, gumb pa vse naenkrat.</figcaption>
-        </figure>
-      </div>
-    </section>
+<section id="znanja" class="sec" aria-labelledby="h-skills">
+  <div class="wrap">
+    <h2 id="h-skills">Znanja</h2>
+    <dl class="skills">
+      <div><dt>Frontend</dt><dd>Angular, React, JavaScript, HTML/CSS</dd></div>
+      <div><dt>Backend</dt><dd>Node.js, REST API, MongoDB, SQL</dd></div>
+      <div><dt>Mobilno</dt><dd>Flutter, Dart</dd></div>
+      <div><dt>Drugo</dt><dd>C++, Python, Arduino/ESP32</dd></div>
+    </dl>
+  </div>
+</section>
 
-    <!-- POT -->
-    <section class="path" id="pot" aria-labelledby="pot-h">
-      <div class="wrap path__wrap">
-        <h2 id="pot-h" class="path__h">Pot <em>do sem.</em></h2>
-        <ol class="ledger">
-          <li>
-            <dl class="schema schema--row">
-              <div><dt>Obdobje</dt><dd>Zdaj</dd></div>
-              <div><dt>Kje</dt><dd>FERI, Univerza v Mariboru</dd></div>
-              <div><dt>Kaj</dt><dd>Informatika in tehnologije komuniciranja</dd></div>
-            </dl>
-          </li>
-          <li>
-            <dl class="schema schema--row">
-              <div><dt>Obdobje</dt><dd>2026</dd></div>
-              <div><dt>Kje</dt><dd>ACM</dd></div>
-              <div><dt>Kaj</dt><dd>Web Programming Competition, tekmovanje v spletnem programiranju</dd></div>
-            </dl>
-          </li>
-          <li>
-            <dl class="schema schema--row">
-              <div><dt>Obdobje</dt><dd>Praksa</dd></div>
-              <div><dt>Kje</dt><dd>Talum d.d.</dd></div>
-              <div><dt>Kaj</dt><dd>Praksa</dd></div>
-            </dl>
-          </li>
-          <li>
-            <dl class="schema schema--row">
-              <div><dt>Obdobje</dt><dd>Srednja šola</dd></div>
-              <div><dt>Kje</dt><dd>Elektro in računalniška šola Ptuj</dd></div>
-              <div><dt>Kaj</dt><dd>Računalništvo</dd></div>
-            </dl>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- POVPRAŠEVANJE: natipkano kot oznaka predmeta -->
-    <section class="close" id="kontakt" aria-labelledby="kontakt-h">
-      <div class="wrap close__wrap">
-        <div class="close__head">
-          <h2 id="kontakt-h" class="close__h">Povpraševanje</h2>
-          <dl class="schema">
-            <div><dt>E-pošta</dt><dd><a class="ul" href="mailto:jaka@jastra.si?subject=Povpra%C5%A1evanje%20preko%20jastra.si&body=Pozdravljeni%2C%0D%0A%0D%0A">jaka@jastra.si</a> <button class="ul ul--btn" type="button" data-copy="jaka@jastra.si"><span>Kopiraj</span></button></dd></div>
-            <div><dt>Lokacija</dt><dd>Ptuj, Slovenija. Regija Ptuj / Maribor.</dd></div>
-            <div><dt>Status</dt><dd>Na voljo za poletno in redno delo</dd></div>
-            <div><dt>Odgovor</dt><dd>V enem do dveh delovnih dneh</dd></div>
-            <div><dt>Drugje</dt><dd><a class="ul" href="https://github.com/straserjaka" target="_blank" rel="noopener">GitHub</a> <a class="ul" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a> <a class="ul" href="CV.pdf" target="_blank" rel="noopener">CV</a></dd></div>
-          </dl>
-        </div>
-
-        <form class="form" id="contact-form" action="/api/contact" method="post" novalidate>
-          <div class="form__progress" aria-hidden="true"><i></i></div>
-
-          <div class="form__fields">
-            <div class="field">
-              <input id="cf-name" name="name" type="text" placeholder=" " required maxlength="100" autocomplete="name" aria-describedby="cf-name-err">
-              <label for="cf-name">Ime</label>
-              <span class="field__ok" aria-hidden="true"></span>
-              <p class="field__err" id="cf-name-err" hidden></p>
-            </div>
-            <div class="field">
-              <input id="cf-email" name="email" type="email" placeholder=" " required maxlength="200" autocomplete="email" inputmode="email" aria-describedby="cf-email-err">
-              <label for="cf-email">E-mail</label>
-              <span class="field__ok" aria-hidden="true"></span>
-              <p class="field__err" id="cf-email-err" hidden></p>
-            </div>
-            <div class="field field--area">
-              <textarea id="cf-message" name="message" rows="5" placeholder=" " required maxlength="5000" aria-describedby="cf-message-err cf-count"></textarea>
-              <label for="cf-message">Sporočilo</label>
-              <span class="field__ok" aria-hidden="true"></span>
-              <p class="field__err" id="cf-message-err" hidden></p>
-              <span class="field__count" id="cf-count" data-count>0 / 5000</span>
-            </div>
-
-            <div class="hp" aria-hidden="true">
-              <label for="cf-website">Spletna stran</label>
-              <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-
-            <div class="form__human">
-              <div class="cf-turnstile" data-sitekey="0x4AAAAAAFmqaiTGI-GW4Cga" data-theme="light" data-error-callback="onTurnstileError"></div>
-              <p class="form__hint">Zaščiteno s Cloudflare Turnstile.</p>
-            </div>
-          </div>
-
-          <div class="form__actions">
-            <button class="btn btn--solid form__submit" type="submit">
-              <span class="form__label">Pošlji</span>
-              <svg class="form__arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-            <p class="form__tip">Ctrl + Enter za hitro pošiljanje</p>
-          </div>
-
-          <div class="form__done" hidden tabindex="-1">
-            <svg class="form__check" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="22"/><path d="M14 25l7 7 13-15"/></svg>
-            <button class="btn btn--line" type="button" data-again><span>Pošlji novo sporočilo</span></button>
-          </div>
-
-          <p class="form__status" role="status" aria-live="polite"></p>
-        </form>
-
-        <footer class="close__foot">
-          <span>© 2026 Jaka Štraser</span>
-          <span>Ptuj, Slovenija</span>
-          <a href="#top">Na vrh</a>
-        </footer>
-      </div>
-    </section>
-
-  </main>
-
-  <script src="script.js?v=10"></script>
+<section id="kontakt" class="sec sec--last" aria-labelledby="h-contact">
+  <div class="wrap">
+    <h2 id="h-contact">Kontakt</h2>
+    <p class="sec__intro">Za delo, prakso ali vprašanja mi pišite na e-pošto.</p>
+    <p class="mail"><a href="mailto:jaka@jastra.si">jaka@jastra.si</a></p>
+    <ul class="links">
+      <li><a href="https://github.com/straserjaka" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="/CV.pdf" target="_blank" rel="noopener">CV</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><p>© 2026 Jaka Štraser in jastra.si</p></div></footer>
+<script src="/script.js?v=1" defer></script>
 </body>
 </html>
