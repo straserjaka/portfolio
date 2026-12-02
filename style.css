@@ -86,11 +86,16 @@ a:hover{text-decoration-color:var(--acc)}
 @media (max-width:640px){.diagram--h{display:none}.diagram--v{display:block}}
 .page__h+.proj{margin-top:32px}
 
-/* loader: "jš" se izriše (0,4 s), nato sloj izgine (0,4 s); skupaj 0,85 s */
+/* loader: J se nariše, nato se pojavi pika; sloj izgine. Skupaj ~1,9 s */
 .loader{display:none}
-.loading .loader{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:var(--bg);animation:l-out .4s ease .45s forwards}
-.loader span{font-weight:600;font-size:28px;line-height:1;letter-spacing:-.02em;color:var(--t1);animation:l-in .4s ease both}
-@keyframes l-in{from{opacity:0;transform:translateY(6px)}}
+.loading .loader{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:var(--bg);animation:l-out .4s ease 1.5s forwards}
+.loader svg{width:88px;height:88px;overflow:visible}
+.loader rect,.loader path{stroke:var(--t1);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.loader rect{stroke-width:1;opacity:.55;animation:l-draw .6s cubic-bezier(.65,0,.35,1) .05s forwards}
+.loader path{stroke-width:2.2;animation:l-draw .7s cubic-bezier(.5,0,.2,1) .35s forwards}
+.loader circle{fill:var(--t1);transform-box:fill-box;transform-origin:center;transform:scale(0);animation:l-pop .3s cubic-bezier(.3,1.5,.5,1) 1.05s forwards}
+@keyframes l-draw{to{stroke-dashoffset:0}}
+@keyframes l-pop{to{transform:scale(1)}}
 @keyframes l-out{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

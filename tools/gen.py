@@ -91,7 +91,7 @@ def lang_switch(t, path_sl, path_en):
 
 def top(t, path_sl, path_en):
     pre = t["prefix"]; n = t["nav"]
-    return f'''<div class="loader" aria-hidden="true"><span>jš</span></div>
+    return f'''<div class="loader" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect class="ld-frame" x="1" y="1" width="30" height="30" rx="8" pathLength="1"/><path class="ld-j" d="M18 8v10.5a4.5 4.5 0 0 1-4.5 4.5H12" pathLength="1"/><circle class="ld-dot" cx="22.5" cy="22.5" r="1.9"/></svg></div>
 <a class="skip" href="#main">{e(t['skip'])}</a>
 <div class="wrap">
 <header class="top">
